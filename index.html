@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Woodworking Build Guides</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #c8a96e;
+    --gold-light: #e0c98a;
+    --gold-dim: #c8a96e22;
+    --gold-border: #c8a96e44;
+    --bg: #141414;
+    --bg-card: #1e1e1e;
+    --bg-card2: #242424;
+    --border: #2c2c2c;
+    --border-mid: #333;
+    --text: #e8e8e8;
+    --text-mid: #bbb;
+    --text-dim: #888;
+    --text-dimmer: #555;
+    --green-bg: #1a2a1a;
+    --green-border: #3a5a3a;
+    --green-border2: #5a9a5a;
+    --green-text: #b0d0b0;
+    --green-accent: #7ec87e;
+    --amber-bg: #2a1e14;
+    --amber-border: #5a3a2a;
+    --amber-accent: #c87a4e;
+    --amber-text: #d0b8a0;
+    --nav-h: 56px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: #0d0d0d;
+    border-bottom: 1px solid var(--border-mid);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 6px;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+  }
+  .nav-brand {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .nav-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-link.active { background: var(--gold-dim); color: var(--gold); }
+
+  /* ── VIEWS ── */
+  .view { display: none; padding-top: var(--nav-h); }
+  .view.active { display: block; }
+
+  /* ── PAGE WRAP ── */
+  .page-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 52px 28px 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 64px 20px 48px;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .hero p {
+    margin-top: 14px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+  }
+
+  /* ── SECTION HEADERS ── */
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border-mid);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    margin-top: 52px;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+
+  /* ── TOC CARDS ── */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .toc-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border-mid);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .toc-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(200,169,110,0.12);
+  }
+  .toc-card .thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #111;
+    position: relative;
+  }
+  .toc-card .thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+  .toc-card:hover .thumb img { transform: scale(1.04); }
+  .toc-card .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .toc-card:hover .play-overlay { opacity: 1; }
+  .play-icon {
+    width: 48px; height: 48px;
+    background: rgba(200,169,110,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #111;
+  }
+  .card-body {
+    padding: 18px 20px 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-title { font-size: 0.98rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .card-meta { font-size: 0.78rem; color: var(--text-dim); }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--gold-dim);
+    color: var(--gold);
+    border: 1px solid var(--gold-border);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .card-actions { margin-top: auto; padding-top: 16px; display: flex; gap: 8px; }
+  .btn-primary {
+    background: var(--gold);
+    color: #111;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-ghost {
+    border: 1px solid #444;
+    background: transparent;
+    color: var(--text-mid);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── QUICK REFERENCE TABLE ── */
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead tr { background: #1a1a1a; }
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    color: var(--gold);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-mid);
+    white-space: nowrap;
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text-mid); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #1c1c1c; }
+  td a { color: var(--gold); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  td strong { color: var(--text); }
+
+  /* ── DATA TABLE (cut list) ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+  .data-table thead tr { background: #191919; }
+  .data-table th {
+    padding: 10px 13px;
+    color: var(--gold);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-mid);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .data-table td { padding: 9px 13px; border-bottom: 1px solid #222; color: var(--text-mid); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #1b1b1b; }
+  .data-table .center { text-align: center; }
+  .data-table td strong { color: var(--text); }
+
+  /* ── PROJECT PAGE ── */
+  .project-header { margin-bottom: 36px; }
+  .project-header h1 { font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1.2; }
+  .project-header .sub { color: var(--text-dim); font-size: 0.92rem; margin-top: 6px; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: 1px solid var(--border-mid);
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .back-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── VIDEO EMBED ── */
+  .video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 44px;
+    border: 1px solid var(--border-mid);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ── MATERIALS GRID ── */
+  .mat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 8px; }
+  @media (max-width: 580px) { .mat-grid { grid-template-columns: 1fr; } }
+  .mat-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .mat-card h3 { margin-top: 0; }
+  .mat-card ul { padding-left: 18px; color: var(--text-mid); font-size: 0.9rem; line-height: 1.85; list-style: none; padding: 0; }
+  .mat-card ul li { padding: 3px 0 3px 18px; position: relative; }
+  .mat-card ul li::before { content: "–"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+  /* ── STEP CARDS ── */
+  .steps { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+  .step-card {
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .step-card .step-num {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .step-card .step-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .step-card ol, .step-card ul {
+    padding-left: 20px;
+    color: var(--text-mid);
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+  .step-card li { margin-bottom: 3px; }
+  .step-card li strong { color: var(--text); }
+  .step-note {
+    margin-top: 12px;
+    padding: 9px 14px;
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid #444;
+    border-radius: 5px;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* ── TIP / WARN BOXES ── */
+  .tip-box, .warn-box {
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-top: 24px;
+  }
+  .tip-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-left: 4px solid var(--green-border2);
+    color: var(--green-text);
+  }
+  .tip-box strong { color: var(--green-accent); }
+  .tip-box a { color: var(--green-accent); }
+  .warn-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-left: 4px solid var(--amber-accent);
+    color: var(--amber-text);
+  }
+  .warn-box strong { color: #e09070; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 36px 24px;
+    color: var(--text-dimmer);
+    font-size: 0.78rem;
+    border-top: 1px solid #1e1e1e;
+    margin-top: 80px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand" onclick="showView('home')" style="cursor:pointer">🪵 Woodworking Build Guides</span>
+  <a class="nav-link" onclick="showView('tiered-5box')" href="javascript:void(0)">Tiered 5-Box</a>
+  <a class="nav-link" onclick="showView('multi-tiered')" href="javascript:void(0)">Multi-Tiered</a>
+  <a class="nav-link" onclick="showView('cedar-22')" href="javascript:void(0)">$22 Cedar</a>
+</nav>
+
+
+<!-- ═══════════════════════════════════
+     HOME
+═══════════════════════════════════ -->
+<div class="view active" id="view-home">
+  <div class="page-wrap">
+
+    <div class="hero">
+      <h1>Woodworking Build Guides</h1>
+      <p>Step-by-step shop references for three high-ROI planter builds. Each guide has the source video, full cut list, materials, and every build step.</p>
+    </div>
+
+    <h2>Projects</h2>
+    <div class="toc-grid">
+
+      <div class="toc-card" onclick="showView('tiered-5box')">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/ScQW5E4vLN4/hqdefault.jpg" alt="Tiered 5-Box Planter" />
+          <div class="play-overlay"><div class="play-icon">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">DIY Tiered 5-Box Double-Sided Planter</div>
+          <div class="card-meta">Matthew Peech · Low Cost High Profit</div>
+          <div class="card-tags">
+            <span class="tag">9 Fence Pickets</span>
+            <span class="tag">A-Frame Legs</span>
+            <span class="tag">5 Boxes</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();showView('tiered-5box')">Build Guide →</button>
+            <a class="btn-ghost" href="https://www.youtube.com/watch?v=ScQW5E4vLN4" target="_blank" onclick="event.stopPropagation()">▶ Watch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="toc-card" onclick="showView('multi-tiered')">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/rMZwvP92tvg/hqdefault.jpg" alt="Multi-Tiered Picket Planter" />
+          <div class="play-overlay"><div class="play-icon">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Multi-Tiered Picket Planter (4-in-1)</div>
+          <div class="card-meta">Matthew Peech · Low Cost High Profit</div>
+          <div class="card-tags">
+            <span class="tag">4 Boxes in 1</span>
+            <span class="tag">Diamond Frame</span>
+            <span class="tag">3 Tiers</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();showView('multi-tiered')">Build Guide →</button>
+            <a class="btn-ghost" href="https://www.youtube.com/watch?v=rMZwvP92tvg" target="_blank" onclick="event.stopPropagation()">▶ Watch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="toc-card" onclick="showView('cedar-22')">
+        <div class="thumb">
+          <img src="https://img.youtube.com/vi/EA4KmWzYXGE/hqdefault.jpg" alt="$22 Cedar Planter Box" />
+          <div class="play-overlay"><div class="play-icon">▶</div></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">$22 Cedar Picket Planter Box</div>
+          <div class="card-meta">WhosTheVoss · Free Plans Available</div>
+          <div class="card-tags">
+            <span class="tag">7 Cedar Pickets</span>
+            <span class="tag">46" Long</span>
+            <span class="tag">Free Plans</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="event.stopPropagation();showView('cedar-22')">Build Guide →</button>
+            <a class="btn-ghost" href="https://www.youtube.com/watch?v=EA4KmWzYXGE" target="_blank" onclick="event.stopPropagation()">▶ Watch</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2>Quick Reference</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Creator</th>
+            <th>Key Materials</th>
+            <th>Est. Cost</th>
+            <th>Retail Value</th>
+            <th>Video</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="javascript:void(0)" onclick="showView('tiered-5box')">Tiered 5-Box Planter</a></td>
+            <td>Matthew Peech</td>
+            <td>9 fence pickets, 2×4s</td>
+            <td>~$25–35</td>
+            <td><strong>$150+</strong></td>
+            <td><a href="https://www.youtube.com/watch?v=ScQW5E4vLN4" target="_blank">YouTube ↗</a></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:void(0)" onclick="showView('multi-tiered')">Multi-Tiered Planter</a></td>
+            <td>Matthew Peech</td>
+            <td>2×4s, 8ft fence pickets</td>
+            <td>~$30–45</td>
+            <td><strong>$150+</strong></td>
+            <td><a href="https://www.youtube.com/watch?v=rMZwvP92tvg" target="_blank">YouTube ↗</a></td>
+          </tr>
+          <tr>
+            <td><a href="javascript:void(0)" onclick="showView('cedar-22')">$22 Cedar Planter Box</a></td>
+            <td>WhosTheVoss</td>
+            <td>7 cedar pickets, GRK screws</td>
+            <td>~$22</td>
+            <td><strong>$80–120</strong></td>
+            <td><a href="https://www.youtube.com/watch?v=EA4KmWzYXGE" target="_blank">YouTube ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+  <footer>Woodworking Build Guides &nbsp;·&nbsp; Personal Shop Reference</footer>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PROJECT 1: TIERED 5-BOX
+═══════════════════════════════════ -->
+<div class="view" id="view-tiered-5box">
+  <div class="page-wrap">
+
+    <button class="back-btn" onclick="showView('home')">← All Projects</button>
+
+    <div class="project-header">
+      <h1>DIY Tiered 5-Box Double-Sided Planter</h1>
+      <div class="sub">Matthew Peech &nbsp;·&nbsp; Low Cost High Profit Series</div>
+    </div>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/ScQW5E4vLN4" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h2>Materials &amp; Tools</h2>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <h3>Materials</h3>
+        <ul>
+          <li>9 fence pickets (5½" × 72")</li>
+          <li>2 two-by-fours (2×4)</li>
+          <li>1¼" deck screws</li>
+          <li>1" pocket hole screws (Kreg)</li>
+          <li>Exterior wood glue (Titebond III)</li>
+          <li>Landscaping cloth</li>
+          <li>Staples</li>
+        </ul>
+      </div>
+      <div class="mat-card">
+        <h3>Tools</h3>
+        <ul>
+          <li>Miter saw</li>
+          <li>Circular saw or table saw</li>
+          <li>Kreg pocket hole jig</li>
+          <li>Drill/driver &amp; countersink bit</li>
+          <li>Chisel (notch cleanup)</li>
+          <li>Speed square &amp; tape measure</li>
+          <li>Brad nailer (optional)</li>
+          <li>Pencil &amp; clamps</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Cut List</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Part</th><th>Name</th><th>Dimensions</th><th class="center">Qty</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Legs</strong></td><td>2×4</td><td>1½" × 3" × 38⅜"</td><td class="center">4</td><td>Ripped to 3" wide; 35° angle one end</td></tr>
+          <tr><td><strong>A</strong></td><td>Upper Side Wall</td><td>5¼" × 28½"</td><td class="center">10</td><td>2 per box</td></tr>
+          <tr><td><strong>B</strong></td><td>Lower Side Wall</td><td>2½" × 28½"</td><td class="center">10</td><td>Joined below Part A</td></tr>
+          <tr><td><strong>C</strong></td><td>Upper End Plate</td><td>5¼" × 10¾" (35° both ends)</td><td class="center">10</td><td>Trapezoidal shape</td></tr>
+          <tr><td><strong>D</strong></td><td>Lower End Plate</td><td>Top: 3⅜", comes to a point</td><td class="center">10</td><td>Always cut from a longer board</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Build Steps</h2>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Cut the Legs</div>
+        <ol>
+          <li>Rip 2×4s down to <strong>3 inches wide</strong>.</li>
+          <li>Cut all four legs to <strong>38⅜" long</strong>.</li>
+          <li>Cut a <strong>35-degree angle</strong> on one end of each leg.</li>
+          <li>Mark the A-frame half-lap notch from the angled tip: first mark at <strong>26½"</strong>, second at <strong>29 11/16"</strong>.</li>
+          <li>Set saw to <strong>20 degrees</strong>. Place a block behind the workpiece to push it away from the fence for a level cut.</li>
+          <li>Make multiple passes between marks to clear the notch. Clean up with a chisel.</li>
+          <li>Test-fit all four legs — the joint should interlock snugly.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Cut Side Walls (Parts A &amp; B)</div>
+        <ol>
+          <li>Rip fence pickets to <strong>5¼" wide</strong> (Part A) and <strong>2½" wide</strong> (Part B).</li>
+          <li>Stack A and B together and cut both to <strong>28½" long</strong> simultaneously for exact matching length.</li>
+          <li>Cut <strong>10 of each</strong> (2 side walls × 5 boxes).</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Cut End Plates (Parts C &amp; D)</div>
+        <ol>
+          <li><strong>Part C:</strong> Set miter saw to 35°. Make first cut, flip board, make second 35° cut — creates a trapezoid <strong>10¾" across the top</strong>. Cut 10 total.</li>
+          <li><strong>Part D:</strong> Comes to a point at the bottom, top measures <strong>3⅜"</strong>. Always cut from a longer board for safety.</li>
+          <li>Use first Part D as a <strong>template</strong> to mark and cut the remaining 9.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Assemble Side Panels</div>
+        <ol>
+          <li>Set Kreg jig to <strong>½" material thickness</strong>.</li>
+          <li>Drill pocket holes in <strong>Part A only</strong> — 1" from each end, 6" spacing between.</li>
+          <li>Make a scrap-wood jig to mark pocket hole positions consistently across all pieces.</li>
+          <li>Apply exterior wood glue to the mating edge.</li>
+          <li>Join <strong>Part A on top of Part B</strong> with 1" pocket hole screws.</li>
+          <li>Repeat for all 10 panels.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Assemble End Pieces</div>
+        <ol>
+          <li>Drill <strong>one pocket hole in the center</strong> of Part C.</li>
+          <li>Glue and screw <strong>Part C to Part D</strong> with 1" pocket hole screws.</li>
+          <li>Trim the <strong>top two tips</strong>: measure down ¾" with a speed square and cut straight across.</li>
+          <li>Trim the <strong>bottom tip</strong>: measure up 11/16" and cut straight across.</li>
+          <li>Use first completed piece as a <strong>template</strong> for all remaining end pieces.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 6</div>
+        <div class="step-title">Make the Boxes</div>
+        <ol>
+          <li>Create a scrap-wood screw placement jig: mark at <strong>¼" from edge</strong>, then at <strong>¾"</strong>, <strong>3⅞"</strong>, and <strong>6⅞"</strong> down.</li>
+          <li><strong>Countersink all holes</strong> — tapered deck screws will crack wood if not countersunk.</li>
+          <li>Glue edge, align side wall flush with end plate, drive <strong>1¼" deck screws</strong>.</li>
+          <li>Flip and repeat for the opposite side.</li>
+          <li>The <strong>gap at the bottom is intentional</strong> — drainage.</li>
+          <li>Repeat to build all <strong>5 boxes</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 7</div>
+        <div class="step-title">Line with Landscaping Cloth</div>
+        <ol>
+          <li>Cut landscaping cloth into strips.</li>
+          <li>Staple strips along the <strong>inside bottom</strong> of each box — retains soil while allowing drainage.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 8</div>
+        <div class="step-title">Full Assembly</div>
+        <ol>
+          <li><strong>Interlock the four legs</strong> into A-frame. Secure with 1¼" screws (skip glue for seasonal disassembly).</li>
+          <li>Attach the <strong>top box first</strong>, edges aligned with outer leg edges.</li>
+          <li>Mark heights on legs: bottom box top edge at <strong>11" from floor</strong>; center box at <strong>23"</strong>.</li>
+          <li>Install <strong>bottom box</strong>, then <strong>center box</strong>, using marks for alignment.</li>
+          <li>Flip the entire assembly and repeat steps 2–4 for the <strong>back side</strong> (5 total boxes).</li>
+        </ol>
+        <div class="step-note">💡 Use a clamp as a third hand to hold each box in position while driving screws.</div>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <strong>Finishing:</strong> Sand all surfaces before painting. Krylon chalky finish in slate is a popular choice. Great for herbs, strawberries, or flowers. Retail value: <strong>$150+</strong>.
+    </div>
+
+  </div>
+  <footer>Woodworking Build Guides &nbsp;·&nbsp; Personal Shop Reference</footer>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PROJECT 2: MULTI-TIERED
+═══════════════════════════════════ -->
+<div class="view" id="view-multi-tiered">
+  <div class="page-wrap">
+
+    <button class="back-btn" onclick="showView('home')">← All Projects</button>
+
+    <div class="project-header">
+      <h1>Multi-Tiered Picket Planter (4-in-1)</h1>
+      <div class="sub">Matthew Peech &nbsp;·&nbsp; Low Cost High Profit Series</div>
+    </div>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/rMZwvP92tvg" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h2>Materials &amp; Tools</h2>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <h3>Materials</h3>
+        <ul>
+          <li>2×4 boards (ripped to 1½" × 1½", or buy 2×2s)</li>
+          <li>Fence pickets — 5½" × 96" (8-foot)</li>
+          <li>1¼" deck screws</li>
+          <li>2½" pocket hole screws</li>
+          <li>Exterior wood glue (Titebond III)</li>
+          <li>1" brad nails</li>
+        </ul>
+      </div>
+      <div class="mat-card">
+        <h3>Tools</h3>
+        <ul>
+          <li>Miter saw</li>
+          <li>Table saw</li>
+          <li>Jigsaw (tier transitions)</li>
+          <li>Kreg Pocket Hole Jig 720 Pro</li>
+          <li>Drill/driver &amp; brad nailer</li>
+          <li>Tape measure, pencil, speed square</li>
+          <li>Orbital sander</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Cut List</h2>
+    <h3>2×2 Frame Parts</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Part</th><th>Length</th><th class="center">Qty</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>14"</td><td class="center">7</td><td>No pocket holes</td></tr>
+          <tr><td><strong>B</strong></td><td>11"</td><td class="center">7</td><td>Pocket holes on ends</td></tr>
+          <tr><td><strong>C</strong></td><td>12½"</td><td class="center">4</td><td>Pocket holes on ends</td></tr>
+          <tr><td><strong>D</strong></td><td>9"</td><td class="center">4</td><td>Upright</td></tr>
+          <tr><td><strong>E</strong></td><td>13"</td><td class="center">4</td><td>Upright — tallest tier (rear corners)</td></tr>
+          <tr><td><strong>F</strong></td><td>5"</td><td class="center">1</td><td>Upright — single center front</td></tr>
+          <tr><td><strong>G</strong></td><td>28"</td><td class="center">2</td><td>Outer base rails, no pocket holes</td></tr>
+          <tr><td><strong>H</strong></td><td>25"</td><td class="center">3</td><td>Pocket holes on ends</td></tr>
+          <tr><td><strong>I</strong></td><td>4"</td><td class="center">2</td><td>Support brackets</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Fence Picket Parts</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Part</th><th>Size</th><th class="center">Qty</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>J</strong></td><td>16" × 5½"</td><td class="center">6</td><td>Back wall — tall tier</td></tr>
+          <tr><td><strong>K</strong></td><td>12" × 5½"</td><td class="center">10</td><td>Middle tier walls</td></tr>
+          <tr><td><strong>L</strong></td><td>12" × 1"</td><td class="center">1</td><td>Middle tier filler strip</td></tr>
+          <tr><td><strong>M</strong></td><td>8" × 5½"</td><td class="center">4</td><td>Bottom tier walls</td></tr>
+          <tr><td><strong>N</strong></td><td>8" × 1"</td><td class="center">2</td><td>Bottom tier filler strips</td></tr>
+          <tr><td><strong>O</strong></td><td>4" × 5½"</td><td class="center">8</td><td>Back wall boards — all tiers</td></tr>
+          <tr><td><strong>P</strong></td><td>4" × 4"</td><td class="center">4</td><td>Trimmed inside corner boards</td></tr>
+          <tr><td><strong>Q</strong></td><td>16" × 2½"</td><td class="center">8</td><td>Top trim — 45° miters</td></tr>
+          <tr><td><strong>R</strong></td><td>14½" × 2½"</td><td class="center">8</td><td>Side trim — 45° miters</td></tr>
+          <tr><td><strong>S</strong></td><td>30" × 1"</td><td class="center">4</td><td>Base trim — 45° cut on edge</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Build Steps</h2>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Rip 2×4s into 2×2s</div>
+        <ol>
+          <li>Set table saw fence to <strong>1½"</strong> and rip all 2×4 stock to <strong>1½" × 1½"</strong>.</li>
+          <li>Pre-cut all frame parts A through I per the cut list.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Drill Pocket Holes in Frame Parts</div>
+        <ol>
+          <li>Set Kreg jig to <strong>1½" material thickness</strong>.</li>
+          <li>Drill pocket holes only in <strong>Parts B, C, and H</strong> — Parts A and G get none.</li>
+          <li>On uprights (D, E, F), drill holes facing <strong>outward</strong> for easy access during assembly.</li>
+          <li>On Part F (single center upright), <strong>offset pocket holes</strong> so they don't overlap each other.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Assemble the Base Frame</div>
+        <ol>
+          <li>Lay two <strong>Part G boards (28")</strong> flat and parallel as outer rails.</li>
+          <li>Measure <strong>14" from the outside edge</strong> and mark the center H board position.</li>
+          <li>Drive <strong>2½" pocket hole screws</strong> to secure all H boards between G boards.</li>
+          <li>Turn frame so the <strong>largest opening faces away</strong> from you.</li>
+          <li>Install Parts B and C as cross supports, also at <strong>14" from outside edge</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Install the Uprights</div>
+        <ol>
+          <li>Install four <strong>Part E uprights (13")</strong> at four corners of the rear/tallest tier.</li>
+          <li>Install four <strong>Part D uprights (9")</strong> at the middle tier positions.</li>
+          <li>Install single <strong>Part F upright (5")</strong> at the center front position.</li>
+        </ol>
+        <div class="step-note">At this point the stepped diamond-shaped frame should be visible and starting to make sense.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Install Horizontal Rails &amp; Nailer Boards</div>
+        <ol>
+          <li><strong>Back tier:</strong> Attach two Part A boards using upright pocket holes. Install two Part B nailer boards with top edges <strong>3¾" below the top of Part A</strong>. Install two more Part B boards to close the back.</li>
+          <li><strong>Middle tier:</strong> Install four Part A boards (pocket hole one end) and two Part B boards. First Part A goes <strong>4" down from top of back tier</strong>.</li>
+          <li><strong>Bottom tier:</strong> Install three Part C boards and one Part A. Add two Part B nailer boards at the same <strong>3¾" offset</strong>. Last Part B goes <strong>4" down from top of middle tier</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 6</div>
+        <div class="step-title">Install Support Brackets (Part I)</div>
+        <ol>
+          <li>Install both <strong>Part I boards (4")</strong> on the nailer boards.</li>
+          <li>Measure <strong>¾" up</strong> from the nailer board top edge — this puts the bracket level with the outer frame rails.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 7</div>
+        <div class="step-title">Cut &amp; Install Wall Boards (Front &amp; Sides)</div>
+        <ol>
+          <li><strong>Tall tier (Part J):</strong> Install first board flush with frame, then overlap each board up the sides. At the tier transition, trace the frame profile on a board and cut the notch with a <strong>jigsaw</strong>.</li>
+          <li><strong>Middle tier (Parts K, L, N):</strong> Install two Part K boards per side, then Part N filler strips. Measure from your actual assembly — picket widths vary. Add Part L for overlap from boards above.</li>
+          <li><strong>Bottom tier (Parts M, N):</strong> Jigsaw-notch the tier transition again. Install two Part M boards and two Part N strips per side.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 8</div>
+        <div class="step-title">Install Back Wall Boards (Parts O &amp; P)</div>
+        <ol>
+          <li>Start at <strong>top tier</strong>, install Part O boards using nailer boards.</li>
+          <li>Trim boards at inside corners to fit — these become <strong>Part P (4" × 4")</strong>.</li>
+          <li>Repeat for <strong>middle tier</strong>, working inside-out to mark overhang for correct placement.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 9</div>
+        <div class="step-title">Install Top Trim (Parts Q &amp; R)</div>
+        <ol>
+          <li>Rip trim stock to <strong>2½" wide</strong> from fence picket material.</li>
+          <li><strong>Top tier:</strong> Cut four Part Q pieces (16") with <strong>45° miters</strong>. Glue and brad nail, then drive screws.</li>
+          <li><strong>Middle tier:</strong> Part Q aligned with transition; Part R on sides. Notch right-side trim as needed — measure from the assembled piece.</li>
+          <li><strong>Bottom tier:</strong> All four trim pieces are Part R.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 10</div>
+        <div class="step-title">Drive Final Wall Screws</div>
+        <ol>
+          <li>Lay out screw pattern across all wall boards.</li>
+          <li><strong>Pre-drill all holes</strong> to prevent splitting.</li>
+          <li>Drive <strong>1¼" deck screws</strong> through boards into frame.</li>
+        </ol>
+        <div class="step-note">Two center boards will have no support behind them — this is normal and requires no fix.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 11</div>
+        <div class="step-title">Install Base Trim (Part S)</div>
+        <ol>
+          <li>Cut Part S boards (30" × 1") with <strong>45° miters cut on edge</strong> — stand the trim on edge while cutting.</li>
+          <li>Fit each piece to actual assembled dimensions before cutting final length.</li>
+          <li>Glue and nail base trim around the bottom perimeter.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 12</div>
+        <div class="step-title">Sand &amp; Finish</div>
+        <ol>
+          <li>Sand all surfaces with an <strong>orbital sander</strong>.</li>
+          <li>Apply exterior stain or paint of choice.</li>
+          <li>Stage with fake flowers for product photography to help buyers visualize.</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <strong>Retail Potential:</strong> Equivalent to 4 planter boxes in one. Comparable pieces retail for <strong>$150+</strong> at Tractor Supply and Home Depot.
+    </div>
+
+  </div>
+  <footer>Woodworking Build Guides &nbsp;·&nbsp; Personal Shop Reference</footer>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     PROJECT 3: $22 CEDAR PLANTER
+═══════════════════════════════════ -->
+<div class="view" id="view-cedar-22">
+  <div class="page-wrap">
+
+    <button class="back-btn" onclick="showView('home')">← All Projects</button>
+
+    <div class="project-header">
+      <h1>$22 Cedar Picket Planter Box</h1>
+      <div class="sub">WhosTheVoss &nbsp;·&nbsp; Free Plans at <a href="https://www.whosthevoss.com/product-page/46-long-planter-box" target="_blank" style="color:var(--gold)">whosthevoss.com ↗</a></div>
+    </div>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/EA4KmWzYXGE" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <h2>Materials &amp; Tools</h2>
+    <div class="mat-grid">
+      <div class="mat-card">
+        <h3>Materials</h3>
+        <ul>
+          <li>7 cedar fence pickets (5½" wide)</li>
+          <li>Titebond III exterior wood glue</li>
+          <li>18-gauge 1" brad nails (~125 total)</li>
+          <li>1½" GRK cabinet screws</li>
+        </ul>
+      </div>
+      <div class="mat-card">
+        <h3>Tools</h3>
+        <ul>
+          <li>Table saw</li>
+          <li>Miter saw</li>
+          <li>Drill/driver &amp; impact driver</li>
+          <li>Brad nailer</li>
+          <li>Speed square &amp; tape measure</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Cut List</h2>
+    <div class="tip-box" style="margin-top:0;margin-bottom:16px;font-size:0.85rem">
+      All ripped strips are <strong>1¾" wide</strong> (set table saw to 1 11/16"). Always square up both ends of each picket before cutting.
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Part</th><th>Dimensions</th><th class="center">Qty</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Legs</strong></td><td>1¾" × 1¾" × 16"</td><td class="center">4</td><td>Ripped from 2 pickets</td></tr>
+          <tr><td><strong>Long sides</strong></td><td>5½" × 44"</td><td class="center">4</td><td>2 boards per side × 2 long sides</td></tr>
+          <tr><td><strong>Short sides</strong></td><td>5½" × 12¾"</td><td class="center">4</td><td>2 boards per side × 2 short sides</td></tr>
+          <tr><td><strong>Bottom boards</strong></td><td>5½" × 44"</td><td class="center">~9</td><td>Last board ripped to fit</td></tr>
+          <tr><td><strong>Ledger supports</strong></td><td>1¾" × 44"</td><td class="center">2</td><td>Trim ~2" if too long</td></tr>
+          <tr><td><strong>Long top lip</strong></td><td>1¾" × ~45⅝"</td><td class="center">2</td><td>Measure assembled box — cut to fit</td></tr>
+          <tr><td><strong>Short top lip</strong></td><td>1¾" × ~15⅝"</td><td class="center">2</td><td>Measure assembled box — cut to fit</td></tr>
+          <tr><td><strong>Center supports</strong></td><td>1¾" × 6" (mitered)</td><td class="center">2</td><td>Cut from scrap strip</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Build Steps</h2>
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-num">Step 1</div>
+        <div class="step-title">Prep Your Pickets</div>
+        <ol>
+          <li>Square up both ends of each picket — raw ends are rarely a true 90°.</li>
+          <li>Set table saw blade to <strong>⅛" above the board</strong> to reduce tear-out.</li>
+          <li>Rip <strong>two full pickets</strong> into 1¾" wide strips (3 strips each + a small sliver).</li>
+          <li>Cut <strong>4 legs at 16" long</strong>. Use your first as a template for the other three.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 2</div>
+        <div class="step-title">Cut Side &amp; Bottom Boards</div>
+        <ol>
+          <li>Cut <strong>4 pickets to 44"</strong> — long side boards (2 sides × 2 boards each).</li>
+          <li>Cut <strong>4 pieces at 12¾"</strong> — short side boards.</li>
+          <li>Cut <strong>4–5 more at 44"</strong> for bottom boards (~9 total needed).</li>
+          <li>Use a 44" side board to mark and cut the <strong>ledger support strips</strong>.</li>
+          <li><strong>Hold off on top lip</strong> — measure the assembled box for exact fit.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 3</div>
+        <div class="step-title">Assemble the Long Side Panels</div>
+        <ol>
+          <li>Lay two 44" boards flat, <strong>good face up</strong> (outside face of box).</li>
+          <li>Apply bead of Titebond III along the end of each board.</li>
+          <li>Align a leg <strong>flush with the end cuts</strong>, leg edges flush on the interior side — this creates a lip that covers the short side edges later.</li>
+          <li>Fire in <strong>4 nails per leg</strong> to hold while glue sets.</li>
+          <li>Apply glue all the way down the leg, nail the second board with <strong>3 nails</strong>.</li>
+          <li>Repeat to build the <strong>second long side panel</strong>.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 4</div>
+        <div class="step-title">Attach the Short Sides</div>
+        <ol>
+          <li>Stand both long side panels up. Apply glue to the top lip area of each short side board.</li>
+          <li>Align short boards <strong>flush with the top of the box</strong> and nail into place.</li>
+          <li>Flip and repeat for the other short side.</li>
+        </ol>
+        <div class="step-note">If a board is cupped, apply glue only where solid contact is made.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 5</div>
+        <div class="step-title">Install Ledger Supports</div>
+        <ol>
+          <li>Apply glue to the face of each ledger board.</li>
+          <li>Nail ledgers to the <strong>inside of each long side wall</strong>.</li>
+          <li>If too long, trim ~2" from each end. They don't need to touch the short sides.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 6</div>
+        <div class="step-title">Install Bottom Boards</div>
+        <ol>
+          <li>Rotate box so the <strong>opening faces up</strong>.</li>
+          <li>Apply glue to both ledger boards.</li>
+          <li>Lay bottom boards across, aligning several at once so you can <strong>squeeze side walls together</strong> for a tight fit before nailing.</li>
+          <li>Nail each board with <strong>3 nails per side (6 total)</strong>.</li>
+          <li>Measure the final gap — <strong>rip the last board to exact width</strong> if it doesn't fit evenly.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 7</div>
+        <div class="step-title">Add GRK Screws &amp; Center Supports</div>
+        <ol>
+          <li>Drive <strong>1½" GRK cabinet screws</strong> through the legs from outside — do this before the top lip goes on.</li>
+          <li>Cut <strong>two 6" mitered blocks</strong> from scrap strip material.</li>
+          <li>Find the <strong>center of each long side wall</strong>, use a square to position, then glue and nail blocks in place.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 8</div>
+        <div class="step-title">Drill Drainage Holes</div>
+        <ol>
+          <li>Drill <strong>two 5/16" holes</strong> per bottom board, positioned <strong>~2" from the long sides</strong>.</li>
+          <li>Holes toward the interior allow soil to absorb water before it drains.</li>
+        </ol>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">Step 9</div>
+        <div class="step-title">Cut &amp; Install the Top Lip</div>
+        <ol>
+          <li><strong>Measure the assembled box</strong> — don't rely on planned dimensions since picket widths vary.</li>
+          <li>Cut <strong>2 long lip pieces</strong> to your measured width (e.g., ~45⅝").</li>
+          <li>Cut <strong>2 short lip pieces</strong> to your measured short side width (e.g., ~15⅝").</li>
+          <li>Cut a small <strong>mitered triangle from scrap</strong> to neatly fill each corner gap.</li>
+          <li>Glue the full top perimeter, nail <strong>long pieces first</strong>, then corners, then drive nails down the center of each piece.</li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="tip-box">
+      <strong>No liner or sealant needed</strong> — cedar is naturally rot-resistant and weather-sealed. It will gradually grey in the sun; this is normal. If using treated lumber instead, always line the interior before adding soil.
+    </div>
+
+    <div class="warn-box">
+      <strong>Business Note:</strong> The creator made $2,400+ profit selling these in a town of only 3,000 people. Always take a <strong>deposit upfront</strong> for larger or custom orders.
+    </div>
+
+  </div>
+  <footer>Woodworking Build Guides &nbsp;·&nbsp; Personal Shop Reference</footer>
+</div>
+
+
+<script>
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    const map = { home: 0, 'tiered-5box': 1, 'multi-tiered': 2, 'cedar-22': 3 };
+    const links = document.querySelectorAll('.nav-link');
+    if (map[id] !== undefined && links[map[id] - 1]) links[map[id] - 1].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Handle browser back/forward
+  window.addEventListener('popstate', (e) => {
+    if (e.state && e.state.view) showView(e.state.view);
+  });
+</script>
+</body>
+</html>
